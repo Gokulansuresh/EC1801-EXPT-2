@@ -21,9 +21,41 @@ File name	Purpose
 logic_gates.v	Logic-gate RTL
 logic_gates_tb.v	All input combinations and VCD generation
  # Verilog  Program
-
+```
+assign y_and = a & b;   // AND gate
+assign y_or  = a | b;   // OR gate
+assign y_not = ~a;      // NOT gate (inverter)
+```
 # **Test Bench Program**
+```
 
+reg a, b;
+wire y_and, y_or, y_not;
+
+// Instantiate the design under test (DUT)
+basic_gates uut (
+    .a(a),
+    .b(b),
+    .y_and(y_and),
+    .y_or(y_or),
+    .y_not(y_not)
+);
+
+initial begin
+    // ---- VCD dump setup ----
+    $dumpfile("basic_gates.vcd");   // name of the VCD file to be generated
+    $dumpvars(0, tb2);               // dump all signals in this testbench hierarchy
+
+    // ---- Apply all 4 input combinations ----
+    $monitor("Time=%0t a=%b b=%b | AND=%b OR=%b NOT(a)=%b", $time, a, b, y_and, y_or, y_not);
+
+    a = 0; b = 0; #10;
+    a = 0; b = 1; #10;
+    a = 1; b = 0; #10;
+    a = 1; b = 1; #10;
+
+    #10 $finish;
+```
 
 
 
@@ -78,6 +110,7 @@ Y_NOT = A'
 The design was compiled and simulated using Synopsys VCS, and the functionality was verified using DVE waveform analysis, matching the expected truth table.
 Output
 # OUTPUT
+<img width="1902" height="932" alt="image" src="https://github.com/user-attachments/assets/c3a6e618-64d5-4bbd-a5ce-6a72b3511f1b" />
 
 
  
